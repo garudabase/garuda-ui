@@ -38,6 +38,12 @@ jobs:
       - name: Build library package
         run: npm run build
 
+      - name: Check & Build Astro SSG Docs
+        run: |
+          npm --prefix docs ci
+          npm --prefix docs run check
+          npm --prefix docs run build
+
   trivy-security-scan:
     name: Trivy — Filesystem & Dependency Vulnerability Scan
     runs-on: ubuntu-latest

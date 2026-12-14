@@ -1,5 +1,8 @@
 node_modules/
 dist/
+docs/node_modules/
+docs/dist/
+docs/.astro/
 .env
 .env.local
 *.log

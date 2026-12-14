@@ -1,0 +1,21 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import TokensGrid from '../components/TokensGrid.vue';
+---
+<DocsLayout
+  title="Design Tokens — Garuda UI"
+  description="Semantic Light and Dark CSS variables and JSON design tokens exported by @garudabase/ui."
+  activeNav="tokens"
+  canonicalPath="/tokens"
+>
+  <main class="mx-auto w-full max-w-6xl flex-1 space-y-8 px-4 py-8 sm:px-6">
+    <header class="space-y-2 border-b border-border pb-5">
+      <h1 class="text-2xl font-bold tracking-tight">Design Tokens</h1>
+      <p class="text-sm text-muted-foreground">
+        Semantic Light and Dark tokens exported from <code class="font-mono text-foreground">@garudabase/ui/tokens.css</code> and <code class="font-mono text-foreground">tokens.json</code>. Click any swatch to copy its hex value.
+      </p>
+    </header>
+
+    <TokensGrid client:load />
+  </main>
+</DocsLayout>

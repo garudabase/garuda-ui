@@ -1,0 +1,127 @@
+---
+import '../../../src/styles/tokens.css';
+
+interface Props {
+  title: string;
+  description: string;
+  activeNav: 'overview' | 'components' | 'tokens';
+  canonicalPath?: string;
+}
+
+const { title, description, activeNav, canonicalPath = '/' } = Astro.props;
+const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://ui.garudabase.dev').toString();
+---
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (function () {
+        var saved = localStorage.getItem('gb_ui_theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = saved ? saved === 'dark' : prefersDark;
+        document.documentElement.classList.toggle('dark', isDark);
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col bg-background text-foreground antialiased">
+    <header class="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
+      <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <div class="flex items-center gap-6">
+          <a href="/" class="flex items-center gap-2.5">
+            <svg viewBox="0 0 66 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="h-5 w-auto text-foreground" aria-hidden="true">
+              <path d="M24 0L0 22L24 44V33L12 22L24 11V0Z" fill="#EF4444" />
+              <path d="M42 0L66 22L42 44V33L54 22L42 11V0Z" fill="#F59E0B" />
+              <path d="M33 11L44 22L33 33L22 22L33 11Z" fill="currentColor" />
+            </svg>
+            <span class="text-sm font-bold tracking-tight">Garuda UI</span>
+            <span class="hidden sm:inline-flex items-center rounded-full border border-primary/40 bg-primary/15 px-2 py-0 text-[10px] font-medium text-primary">
+              v1.0.0
+            </span>
+          </a>
+
+          <nav class="flex items-center gap-1" aria-label="Main navigation">
+            <a
+              href="/"
+              class:list={[
+                'rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
+                activeNav === 'overview'
+                  ? 'bg-primary/15 text-primary'
+                  : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+              ]}
+            >
+              Overview
+            </a>
+            <a
+              href="/components/button"
+              class:list={[
+                'rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
+                activeNav === 'components'
+                  ? 'bg-primary/15 text-primary'
+                  : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+              ]}
+            >
+              Components
+            </a>
+            <a
+              href="/tokens"
+              class:list={[
+                'rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
+                activeNav === 'tokens'
+                  ? 'bg-primary/15 text-primary'
+                  : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+              ]}
+            >
+              Tokens
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a
+            href="https://github.com/garudabase/garuda-ui"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex h-8 items-center rounded-md border border-border bg-card px-3 text-xs font-medium text-muted-foreground hover:bg-secondary hover:text-foreground"
+          >
+            GitHub
+          </a>
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle theme"
+            class="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-border bg-card px-3 text-xs font-medium text-foreground hover:bg-secondary"
+          >
+            ◐ <span class="hidden sm:inline">Theme</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <slot />
+
+    <footer class="mt-auto border-t border-border py-6 text-center text-xs text-muted-foreground">
+      Garuda UI · Part of the <a href="https://github.com/garudabase/garudabase" class="text-primary hover:underline">GarudaBase</a> Enterprise Ecosystem
+    </footer>
+
+    <script is:inline>
+      document.getElementById('theme-toggle')?.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('gb_ui_theme', isDark ? 'dark' : 'light');
+      });
+    </script>
+  </body>
+</html>
