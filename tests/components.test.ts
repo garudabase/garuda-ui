@@ -1,23 +1,43 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
-import { Alert, Badge, Button, Card, Input, Logo, Skeleton, cn, tokens } from '../src';
+import {
+  Alert,
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  Input,
+  Logo,
+  OtpInput,
+  Select,
+  Skeleton,
+  Switch,
+  Table,
+  Tabs,
+  Toast,
+  cn,
+  tokens,
+} from '../src';
 
 describe('@garudabase/ui primitives & tokens', () => {
   it('merges tailwind classes cleanly with cn()', () => {
     expect(cn('px-2 py-1', 'px-4')).toBe('py-1 px-4');
   });
 
-  it('exports light and dark semantic design tokens', () => {
-    expect(tokens.themes.light.primary).toBe('#0284c7');
-    expect(tokens.themes.dark.background).toBe('#090d16');
+  it('exports Merah, Gold, Putih light and dark semantic design tokens', () => {
+    expect(tokens.themes.light.primary).toBe('#dc2626');
+    expect(tokens.themes.light.accent).toBe('#d97706');
+    expect(tokens.themes.dark.primary).toBe('#dc2626');
+    expect(tokens.themes.dark.accent).toBe('#f59e0b');
   });
 
-  it('renders Button variants and sizes', () => {
+  it('renders Button variants including gold and sizes', () => {
     const wrapper = mount(Button, {
-      props: { variant: 'destructive', size: 'sm' },
-      slots: { default: 'Delete' },
+      props: { variant: 'gold', size: 'sm' },
+      slots: { default: 'Upgrade' },
     });
-    expect(wrapper.text()).toBe('Delete');
+    expect(wrapper.text()).toBe('Upgrade');
+    expect(wrapper.attributes('class')).toContain('bg-accent');
     expect(wrapper.attributes('class')).toContain('h-8');
   });
 
@@ -30,26 +50,71 @@ describe('@garudabase/ui primitives & tokens', () => {
     expect(wrapper.text()).toBe('Saved');
   });
 
-  it('renders Badge, Card, and Skeleton', () => {
-    const badge = mount(Badge, { props: { variant: 'warning' }, slots: { default: 'Pending' } });
-    expect(badge.text()).toBe('Pending');
+  it('renders Badge, Card, Avatar, and Skeleton', () => {
+    const badge = mount(Badge, { props: { variant: 'gold' }, slots: { default: 'Garuda Gold' } });
+    expect(badge.text()).toBe('Garuda Gold');
 
     const card = mount(Card, { slots: { default: 'Panel' } });
     expect(card.text()).toBe('Panel');
+
+    const avatar = mount(Avatar, { props: { fallback: 'SP', status: 'online' } });
+    expect(avatar.text()).toBe('SP');
 
     const sk = mount(Skeleton, { props: { class: 'h-4 w-20' } });
     expect(sk.attributes('class')).toContain('animate-pulse');
   });
 
-  it('emits update:modelValue on Input typing', async () => {
+  it('emits update:modelValue on Input and Select', async () => {
     const wrapper = mount(Input, { props: { modelValue: '' } });
     await wrapper.setValue('admin@garudabase.dev');
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['admin@garudabase.dev']);
+
+    const sel = mount(Select, {
+      props: {
+        modelValue: 'en',
+        options: [
+          { label: 'English', value: 'en' },
+          { label: 'Indonesia', value: 'id' },
+        ],
+      },
+    });
+    await sel.setValue('id');
+    expect(sel.emitted('update:modelValue')?.[0]).toEqual(['id']);
   });
 
-  it('renders GarudaBase Logo SVG with adaptive currentColor core', () => {
-    const wrapper = mount(Logo);
-    expect(wrapper.find('svg').attributes('aria-label')).toBe('GarudaBase logo');
-    expect(wrapper.findAll('path')).toHaveLength(3);
+  it('renders OtpInput, Switch, Tabs, Table, Toast, and Logo', async () => {
+    const otp = mount(OtpInput, { props: { modelValue: '123456' } });
+    expect(otp.findAll('input')).toHaveLength(6);
+
+    const sw = mount(Switch, { props: { modelValue: true, label: 'Enforce MFA' } });
+    expect(sw.text()).toContain('Enforce MFA');
+
+    const tabs = mount(Tabs, {
+      props: {
+        modelValue: 'a',
+        items: [
+          { value: 'a', label: 'Tab A' },
+          { value: 'b', label: 'Tab B' },
+        ],
+      },
+      slots: { default: 'Content' },
+    });
+    expect(tabs.text()).toContain('Tab A');
+
+    const table = mount(Table, {
+      props: {
+        columns: [{ key: 'email', label: 'Email' }],
+        rows: [{ email: 'admin@garudabase.dev' }],
+      },
+    });
+    expect(table.text()).toContain('admin@garudabase.dev');
+
+    const toast = mount(Toast, { props: { title: 'Saved', variant: 'gold' } });
+    await toast.find('button').trigger('click');
+    expect(toast.emitted('update:open')?.[0]).toEqual([false]);
+
+    const logo = mount(Logo);
+    expect(logo.find('svg').attributes('aria-label')).toBe('GarudaBase logo');
+    expect(logo.findAll('path')).toHaveLength(3);
   });
 });

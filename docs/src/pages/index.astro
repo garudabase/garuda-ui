@@ -4,7 +4,7 @@ import HeroConsolePreview from '../components/HeroConsolePreview.vue';
 ---
 <DocsLayout
   title="Garuda UI — Enterprise Design System & Vue 3 Primitives"
-  description="Accessible Vue 3 primitives, Tailwind v4 CSS/JSON design tokens, and security-first UI patterns for the GarudaBase ecosystem."
+  description="Indonesian Merah-Gold-Putih enterprise design system: 15 accessible Vue 3 primitives, copy-paste auth/RBAC blocks, and Tailwind v4 design tokens."
   activeNav="overview"
   canonicalPath="/"
 >
@@ -12,36 +12,53 @@ import HeroConsolePreview from '../components/HeroConsolePreview.vue';
     <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
       <div class="grid items-center gap-10 lg:grid-cols-12">
         <div class="space-y-6 lg:col-span-6">
-          <div class="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-            Zero-Trust Design System · Tailwind v4 + Reka UI
+          <div class="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
+            Merah · Gold · Putih · Reka UI + Tailwind v4
           </div>
 
           <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
-            Build secure enterprise portals faster.
+            Enterprise UI built for <span class="text-primary">Zero-Trust</span> portals.
           </h1>
 
           <p class="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Accessible Vue 3 primitives, framework-agnostic CSS/JSON design tokens, and battle-tested
-            security UI patterns crafted for the GarudaBase polyglot ecosystem.
+            15 accessible Vue 3 primitives, production-ready Auth &amp; RBAC blocks, and semantic
+            Light/Dark design tokens crafted for GarudaBase polyglot backends.
           </p>
 
           <div class="flex flex-wrap items-center gap-3">
             <a
               href="/components/button"
-              class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+              class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-xs transition-colors hover:bg-primary/90"
             >
-              Browse Components →
+              Browse 15 Components →
             </a>
             <a
-              href="/tokens"
+              href="/blocks"
+              class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-accent/50 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent transition-colors hover:bg-accent/20"
+            >
+              Sample Blocks
+            </a>
+            <a
+              href="/showcase"
               class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
             >
-              Design Tokens
+              Live Showcase
             </a>
           </div>
 
-          <div class="inline-flex items-center gap-3 rounded-lg border border-border bg-card px-3.5 py-2 font-mono text-xs text-muted-foreground">
-            <span>npm install @garudabase/ui</span>
+          <div class="grid grid-cols-3 gap-4 border-t border-border pt-6">
+            <div>
+              <div class="text-xl font-extrabold text-primary">15</div>
+              <div class="text-xs text-muted-foreground">Vue 3 Primitives</div>
+            </div>
+            <div>
+              <div class="text-xl font-extrabold text-accent">4</div>
+              <div class="text-xs text-muted-foreground">Enterprise Blocks</div>
+            </div>
+            <div>
+              <div class="text-xl font-extrabold text-foreground">100%</div>
+              <div class="text-xs text-muted-foreground">Static SEO Ready</div>
+            </div>
           </div>
         </div>
 
@@ -51,30 +68,34 @@ import HeroConsolePreview from '../components/HeroConsolePreview.vue';
       </div>
 
       <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-xl border border-border bg-card p-5 space-y-2 shadow-sm">
-          <h2 class="text-sm font-semibold">Framework-Agnostic Tokens</h2>
+        <a href="/tokens" class="rounded-xl border border-border bg-card p-5 space-y-2 shadow-sm transition-colors hover:border-primary/50">
+          <div class="text-xs font-semibold uppercase tracking-wider text-primary">01 · Brand Tokens</div>
+          <h2 class="text-sm font-semibold">Merah, Gold &amp; Obsidian</h2>
           <p class="text-xs leading-relaxed text-muted-foreground">
-            Exported as Tailwind v4 CSS variables and JSON tokens for Vue, React, Svelte, or Angular.
+            Distinctive Indonesian enterprise palette in Tailwind v4 CSS variables and JSON tokens.
           </p>
-        </div>
-        <div class="rounded-xl border border-border bg-card p-5 space-y-2 shadow-sm">
-          <h2 class="text-sm font-semibold">Reka UI Accessibility</h2>
+        </a>
+        <a href="/components/otp-input" class="rounded-xl border border-border bg-card p-5 space-y-2 shadow-sm transition-colors hover:border-accent/50">
+          <div class="text-xs font-semibold uppercase tracking-wider text-accent">02 · Security Inputs</div>
+          <h2 class="text-sm font-semibold">6-Digit TOTP &amp; Switch</h2>
           <p class="text-xs leading-relaxed text-muted-foreground">
-            Keyboard navigation, focus trapping, and WAI-ARIA attributes powered by Reka UI primitives.
+            Keyboard-first MFA OtpInput, Reka UI Switch, Select, Tabs, and accessible Dialogs.
           </p>
-        </div>
-        <div class="rounded-xl border border-border bg-card p-5 space-y-2 shadow-sm">
-          <h2 class="text-sm font-semibold">Light &amp; Dark First-Class</h2>
+        </a>
+        <a href="/blocks" class="rounded-xl border border-border bg-card p-5 space-y-2 shadow-sm transition-colors hover:border-primary/50">
+          <div class="text-xs font-semibold uppercase tracking-wider text-primary">03 · Sample Blocks</div>
+          <h2 class="text-sm font-semibold">Copy-Paste Auth &amp; RBAC</h2>
           <p class="text-xs leading-relaxed text-muted-foreground">
-            Semantic surface, foreground, and ring tokens switch cleanly without layout shift.
+            Ready-to-ship 2-Step MFA Login, RBAC User Table, Session Revoker, and Profile cards.
           </p>
-        </div>
-        <div class="rounded-xl border border-border bg-card p-5 space-y-2 shadow-sm">
-          <h2 class="text-sm font-semibold">Enterprise Auth Ready</h2>
+        </a>
+        <a href="/showcase" class="rounded-xl border border-border bg-card p-5 space-y-2 shadow-sm transition-colors hover:border-accent/50">
+          <div class="text-xs font-semibold uppercase tracking-wider text-accent">04 · Full Showcase</div>
+          <h2 class="text-sm font-semibold">Interactive Portal Demo</h2>
           <p class="text-xs leading-relaxed text-muted-foreground">
-            Crafted specifically for MFA challenges, RBAC permission pills, and RFC 9457 alerts.
+            Experience all 15 components composed together in a realistic enterprise console.
           </p>
-        </div>
+        </a>
       </div>
     </section>
   </main>

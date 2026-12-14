@@ -16,11 +16,14 @@ export default defineConfig({
     resolve: {
       dedupe: ['vue', 'reka-ui'],
       alias: {
-        '@garudabase/ui': resolve(rootDir, '../dist/garuda-ui.js'),
+        '@garudabase/ui': resolve(uiSrc, 'index.ts'),
         '@': uiSrc,
         vue: resolve(rootDir, 'node_modules/vue'),
         'reka-ui': resolve(rootDir, 'node_modules/reka-ui'),
       },
+    },
+    ssr: {
+      noExternal: ['reka-ui'],
     },
     server: {
       fs: {
