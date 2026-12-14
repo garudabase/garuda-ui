@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '@vue/test-utils';
-import { Alert, Badge, Button, Card, Input, Skeleton, cn, tokens } from '../src';
+import { Alert, Badge, Button, Card, Input, Logo, Skeleton, cn, tokens } from '../src';
 
 describe('@garudabase/ui primitives & tokens', () => {
   it('merges tailwind classes cleanly with cn()', () => {
@@ -45,5 +45,11 @@ describe('@garudabase/ui primitives & tokens', () => {
     const wrapper = mount(Input, { props: { modelValue: '' } });
     await wrapper.setValue('admin@garudabase.dev');
     expect(wrapper.emitted('update:modelValue')?.[0]).toEqual(['admin@garudabase.dev']);
+  });
+
+  it('renders GarudaBase Logo SVG with adaptive currentColor core', () => {
+    const wrapper = mount(Logo);
+    expect(wrapper.find('svg').attributes('aria-label')).toBe('GarudaBase logo');
+    expect(wrapper.findAll('path')).toHaveLength(3);
   });
 });

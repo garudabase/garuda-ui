@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { ShieldCheck, Sun, Moon } from '@lucide/vue';
-import { Alert, Badge, Button, Card, Dialog, Input, Skeleton } from '../src';
+import { Sun, Moon } from '@lucide/vue';
+import { Alert, Badge, Button, Card, Dialog, Input, Logo, Skeleton } from '../src';
 
 const isDark = ref(true);
 const sampleInput = ref('admin@garudabase.dev');
@@ -17,8 +17,8 @@ function toggleTheme() {
   <div class="mx-auto max-w-4xl space-y-6 px-4 py-10">
     <header class="flex items-center justify-between border-b border-border pb-5">
       <div class="flex items-center gap-3">
-        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/15 text-primary">
-          <ShieldCheck class="h-5 w-5" />
+        <div class="flex h-9 w-11 items-center justify-center rounded-lg bg-secondary/70 px-1.5 border border-border">
+          <Logo class="h-5" />
         </div>
         <div>
           <h1 class="text-xl font-bold tracking-tight">Garuda UI</h1>

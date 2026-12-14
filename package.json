@@ -12,12 +12,16 @@
       "import": "./dist/garuda-ui.js"
     },
     "./tokens.css": "./src/styles/tokens.css",
-    "./tokens.json": "./src/tokens.json"
+    "./tokens.json": "./src/tokens.json",
+    "./logo.svg": "./src/assets/logo.svg",
+    "./favicon.svg": "./src/assets/favicon.svg",
+    "./favicon.ico": "./src/assets/favicon.ico"
   },
   "files": [
     "dist",
     "src/styles/tokens.css",
-    "src/tokens.json"
+    "src/tokens.json",
+    "src/assets"
   ],
   "scripts": {
     "dev": "vite",
