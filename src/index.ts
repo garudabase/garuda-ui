@@ -7,4 +7,5 @@ export { default as Button, default as GbButton } from './vue/Button.vue';
 export { default as Card, default as GbCard } from './vue/Card.vue';
 export { default as Dialog, default as GbDialog } from './vue/Dialog.vue';
 export { default as Input, default as GbInput } from './vue/Input.vue';
+export { default as Logo, default as GbLogo } from './vue/Logo.vue';
 export { default as Skeleton, default as GbSkeleton } from './vue/Skeleton.vue';
