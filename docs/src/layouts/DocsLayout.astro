@@ -1,10 +1,10 @@
 ---
-import '../../../src/styles/tokens.css';
+import '../styles/docs.css';
 
 interface Props {
   title: string;
   description: string;
-  activeNav: 'overview' | 'components' | 'tokens';
+  activeNav: 'overview' | 'components' | 'blocks' | 'showcase' | 'tokens';
   canonicalPath?: string;
 }
 
@@ -77,6 +77,28 @@ const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://ui.garudabase
               Components
             </a>
             <a
+              href="/blocks"
+              class:list={[
+                'rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
+                activeNav === 'blocks'
+                  ? 'bg-primary/15 text-primary'
+                  : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+              ]}
+            >
+              Blocks
+            </a>
+            <a
+              href="/showcase"
+              class:list={[
+                'rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
+                activeNav === 'showcase'
+                  ? 'bg-accent/15 text-accent'
+                  : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+              ]}
+            >
+              Showcase
+            </a>
+            <a
               href="/tokens"
               class:list={[
                 'rounded-md px-3 py-1.5 text-xs font-medium transition-colors',
@@ -103,9 +125,13 @@ const canonicalUrl = new URL(canonicalPath, Astro.site ?? 'https://ui.garudabase
             id="theme-toggle"
             type="button"
             aria-label="Toggle theme"
-            class="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-border bg-card px-3 text-xs font-medium text-foreground hover:bg-secondary"
+            class="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-md border border-border bg-card px-2.5 text-xs font-medium text-foreground transition-colors hover:bg-secondary"
           >
-            ◐ <span class="hidden sm:inline">Theme</span>
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <span class="hidden sm:inline">Theme</span>
           </button>
         </div>
       </div>

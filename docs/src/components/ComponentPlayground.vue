@@ -1,7 +1,23 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { Check, Code2, Copy, Eye } from '@lucide/vue';
-import { Alert, Badge, Button, Card, Dialog, Input, Logo, Skeleton } from '@garudabase/ui';
+import {
+  Alert,
+  Avatar,
+  Badge,
+  Button,
+  Card,
+  Dialog,
+  Input,
+  Logo,
+  OtpInput,
+  Select,
+  Skeleton,
+  Switch,
+  Table,
+  Tabs,
+  Toast,
+} from '@garudabase/ui';
 import type { ComponentDoc } from '../data/components';
 
 const props = defineProps<{
@@ -13,7 +29,12 @@ const props = defineProps<{
 const viewMode = ref<'preview' | 'code'>('preview');
 const copiedKey = ref('');
 const demoInput = ref('supardi@garudabase.dev');
-const buttonVariant = ref<'default' | 'outline' | 'ghost' | 'destructive'>('default');
+const demoOtp = ref('482910');
+const demoSelect = ref('s3');
+const demoSwitch = ref(true);
+const demoTab = ref('overview');
+const toastOpen = ref(true);
+const buttonVariant = ref<'default' | 'gold' | 'outline' | 'ghost' | 'destructive'>('default');
 const buttonSize = ref<'default' | 'sm' | 'lg'>('default');
 const dialogOpen = ref(false);
 
@@ -79,7 +100,7 @@ async function copyText(key: string, value: string) {
         <div class="space-y-4">
           <div class="flex flex-wrap gap-2 text-xs">
             <button
-              v-for="v in (['default', 'outline', 'ghost', 'destructive'] as const)"
+              v-for="v in (['default', 'gold', 'outline', 'ghost', 'destructive'] as const)"
               :key="v"
               type="button"
               class="cursor-pointer rounded border border-border px-2 py-1"
@@ -93,7 +114,7 @@ async function copyText(key: string, value: string) {
               :key="s"
               type="button"
               class="cursor-pointer rounded border border-border px-2 py-1"
-              :class="buttonSize === s ? 'bg-primary/15 text-primary border-primary/40' : 'text-muted-foreground'"
+              :class="buttonSize === s ? 'bg-accent/15 text-accent border-accent/40' : 'text-muted-foreground'"
               @click="buttonSize = s"
             >
               size="{{ s }}"
@@ -112,9 +133,52 @@ async function copyText(key: string, value: string) {
         </div>
       </template>
 
+      <template v-else-if="props.id === 'otp-input'">
+        <div class="space-y-3">
+          <OtpInput v-model="demoOtp" :length="6" />
+          <p class="text-xs text-muted-foreground">Entered TOTP: <span class="font-mono font-semibold text-accent">{{ demoOtp }}</span></p>
+        </div>
+      </template>
+
+      <template v-else-if="props.id === 'select'">
+        <div class="max-w-xs space-y-2">
+          <Select
+            v-model="demoSelect"
+            :options="[
+              { label: 'Local Filesystem (var/storage)', value: 'local' },
+              { label: 'S3 / Cloudflare R2', value: 's3' },
+            ]"
+          />
+          <p class="text-xs text-muted-foreground">Driver: <span class="font-mono text-foreground">{{ demoSelect }}</span></p>
+        </div>
+      </template>
+
+      <template v-else-if="props.id === 'switch'">
+        <div class="space-y-3">
+          <Switch v-model="demoSwitch" label="Enforce 2-Step TOTP MFA" />
+          <p class="text-xs text-muted-foreground">State: <span class="font-mono text-foreground">{{ demoSwitch }}</span></p>
+        </div>
+      </template>
+
+      <template v-else-if="props.id === 'tabs'">
+        <Tabs
+          v-model="demoTab"
+          :items="[
+            { value: 'overview', label: 'Overview' },
+            { value: 'security', label: 'Security' },
+            { value: 'audit', label: 'Audit Trail' },
+          ]"
+        >
+          <div class="rounded-lg border border-border bg-secondary/40 p-4 text-xs text-muted-foreground">
+            Active tab panel: <span class="font-mono font-semibold text-foreground">{{ demoTab }}</span>
+          </div>
+        </Tabs>
+      </template>
+
       <template v-else-if="props.id === 'badge'">
         <div class="flex flex-wrap gap-2">
           <Badge variant="default">ROLE_SUPER_ADMIN</Badge>
+          <Badge variant="gold">Garuda Gold</Badge>
           <Badge variant="success">Active</Badge>
           <Badge variant="warning">MFA Pending</Badge>
           <Badge variant="secondary">users:read</Badge>
@@ -131,11 +195,45 @@ async function copyText(key: string, value: string) {
         </div>
       </template>
 
+      <template v-else-if="props.id === 'toast'">
+        <div class="space-y-3 max-w-md">
+          <Toast
+            v-model:open="toastOpen"
+            variant="gold"
+            title="RBAC Policy Updated"
+            description="ROLE_AUDITOR permissions synced to Redis cache."
+          />
+          <Button v-if="!toastOpen" size="sm" variant="outline" @click="toastOpen = true">Show Toast Again</Button>
+        </div>
+      </template>
+
       <template v-else-if="props.id === 'card'">
         <Card class="max-w-md p-5 space-y-1.5">
           <h3 class="text-sm font-semibold">Security Posture</h3>
           <p class="text-xs text-muted-foreground">Argon2id + RS256 + XChaCha20-Poly1305</p>
         </Card>
+      </template>
+
+      <template v-else-if="props.id === 'avatar'">
+        <div class="flex items-center gap-4">
+          <Avatar fallback="SP" status="online" size="lg" />
+          <Avatar fallback="AD" status="warning" />
+          <Avatar fallback="US" status="offline" size="sm" />
+        </div>
+      </template>
+
+      <template v-else-if="props.id === 'table'">
+        <Table
+          :columns="[
+            { key: 'email', label: 'User' },
+            { key: 'role', label: 'Role' },
+            { key: 'status', label: 'Status' },
+          ]"
+          :rows="[
+            { email: 'admin@garudabase.dev', role: 'ROLE_SUPER_ADMIN', status: 'Active' },
+            { email: 'auditor@garudabase.dev', role: 'ROLE_AUDITOR', status: 'MFA Pending' },
+          ]"
+        />
       </template>
 
       <template v-else-if="props.id === 'dialog'">

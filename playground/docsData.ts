@@ -6,9 +6,24 @@ export interface PropSpec {
 }
 
 export interface ComponentDoc {
-  id: 'button' | 'input' | 'badge' | 'alert' | 'card' | 'dialog' | 'skeleton' | 'logo';
+  id:
+    | 'button'
+    | 'input'
+    | 'otp-input'
+    | 'select'
+    | 'switch'
+    | 'tabs'
+    | 'badge'
+    | 'alert'
+    | 'toast'
+    | 'card'
+    | 'avatar'
+    | 'table'
+    | 'dialog'
+    | 'skeleton'
+    | 'logo';
   name: string;
-  category: 'Primitives' | 'Feedback' | 'Overlay' | 'Brand';
+  category: 'Primitives' | 'Forms' | 'Feedback' | 'Data Display' | 'Overlay' | 'Brand';
   description: string;
   importCode: string;
   exampleCode: string;
@@ -20,18 +35,19 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
     id: 'button',
     name: 'Button',
     category: 'Primitives',
-    description: 'Accessible action trigger built on Reka UI Primitive with semantic variants and sizes.',
+    description: 'Accessible action trigger built on Reka UI Primitive with Crimson Primary, Garuda Gold, and Outline variants.',
     importCode: "import { Button } from '@garudabase/ui';",
     exampleCode: `<template>
   <div class="flex flex-wrap gap-2">
-    <Button>Primary</Button>
+    <Button>Primary Crimson</Button>
+    <Button variant="gold">Garuda Gold</Button>
     <Button variant="outline">Outline</Button>
     <Button variant="ghost">Ghost</Button>
     <Button variant="destructive" size="sm">Revoke</Button>
   </div>
 </template>`,
     props: [
-      { name: 'variant', type: "'default' | 'destructive' | 'outline' | 'ghost'", default: "'default'", description: 'Visual style of the button.' },
+      { name: 'variant', type: "'default' | 'gold' | 'destructive' | 'outline' | 'ghost'", default: "'default'", description: 'Visual style of the button.' },
       { name: 'size', type: "'default' | 'sm' | 'lg'", default: "'default'", description: 'Height and horizontal padding.' },
       { name: 'as', type: 'string | Component', default: "'button'", description: 'Underlying HTML tag or component (Reka Primitive).' },
       { name: 'asChild', type: 'boolean', default: 'false', description: 'Merge props onto immediate child element.' },
@@ -40,7 +56,7 @@ export const COMPONENT_DOCS: ComponentDoc[] = [
   {
     id: 'input',
     name: 'Input',
-    category: 'Primitives',
+    category: 'Forms',
     description: 'Styled form input supporting v-model two-way binding and accessible focus rings.',
     importCode: "import { Input } from '@garudabase/ui';",
     exampleCode: `<script setup lang="ts">
@@ -59,14 +75,107 @@ const email = ref('admin@garudabase.dev');
     ],
   },
   {
+    id: 'otp-input',
+    name: 'OtpInput',
+    category: 'Forms',
+    description: '6-digit TOTP/MFA code input with auto-advance, backspace navigation, and full paste support.',
+    importCode: "import { OtpInput } from '@garudabase/ui';",
+    exampleCode: `<script setup lang="ts">
+import { ref } from 'vue';
+import { OtpInput } from '@garudabase/ui';
+
+const code = ref('');
+</script>
+
+<template>
+  <OtpInput v-model="code" :length="6" @complete="(v) => console.log(v)" />
+</template>`,
+    props: [
+      { name: 'modelValue', type: 'string', default: "''", description: 'Current numeric OTP string.' },
+      { name: 'length', type: 'number', default: '6', description: 'Number of digit boxes.' },
+    ],
+  },
+  {
+    id: 'select',
+    name: 'Select',
+    category: 'Forms',
+    description: 'Accessible native select styled with Garuda UI border, background, and focus ring tokens.',
+    importCode: "import { Select } from '@garudabase/ui';",
+    exampleCode: `<script setup lang="ts">
+import { ref } from 'vue';
+import { Select } from '@garudabase/ui';
+
+const driver = ref('s3');
+const options = [
+  { label: 'Local Filesystem (var/storage)', value: 'local' },
+  { label: 'S3 / Cloudflare R2', value: 's3' },
+];
+</script>
+
+<template>
+  <Select v-model="driver" :options="options" />
+</template>`,
+    props: [
+      { name: 'modelValue', type: 'string', default: 'undefined', description: 'Selected option value.' },
+      { name: 'options', type: 'Array<{ label: string; value: string }>', default: 'required', description: 'Selectable options list.' },
+      { name: 'placeholder', type: 'string', default: 'undefined', description: 'Optional disabled placeholder item.' },
+    ],
+  },
+  {
+    id: 'switch',
+    name: 'Switch',
+    category: 'Forms',
+    description: 'Accessible toggle switch powered by Reka UI Switch primitives.',
+    importCode: "import { Switch } from '@garudabase/ui';",
+    exampleCode: `<script setup lang="ts">
+import { ref } from 'vue';
+import { Switch } from '@garudabase/ui';
+
+const mfaRequired = ref(true);
+</script>
+
+<template>
+  <Switch v-model="mfaRequired" label="Enforce 2-Step TOTP MFA" />
+</template>`,
+    props: [
+      { name: 'modelValue', type: 'boolean', default: 'required', description: 'Checked state via v-model.' },
+      { name: 'label', type: 'string', default: 'undefined', description: 'Optional label beside the switch.' },
+      { name: 'disabled', type: 'boolean', default: 'false', description: 'Disables interaction.' },
+    ],
+  },
+  {
+    id: 'tabs',
+    name: 'Tabs',
+    category: 'Primitives',
+    description: 'Keyboard-navigable tabbed container powered by Reka UI Tabs primitives.',
+    importCode: "import { Tabs } from '@garudabase/ui';",
+    exampleCode: `<script setup lang="ts">
+import { ref } from 'vue';
+import { Tabs } from '@garudabase/ui';
+
+const tab = ref('overview');
+</script>
+
+<template>
+  <Tabs v-model="tab" :items="[{ value: 'overview', label: 'Overview' }, { value: 'security', label: 'Security' }]">
+    <p class="text-sm text-muted-foreground">Active tab: {{ tab }}</p>
+  </Tabs>
+</template>`,
+    props: [
+      { name: 'modelValue', type: 'string', default: 'required', description: 'Active tab value.' },
+      { name: 'items', type: 'Array<{ value: string; label: string }>', default: 'required', description: 'Tab triggers to render.' },
+    ],
+  },
+  {
     id: 'badge',
     name: 'Badge',
-    category: 'Primitives',
-    description: 'Compact status pill ideal for RBAC roles, MFA status, and permission tags.',
+    category: 'Data Display',
+    description: 'Compact status pill ideal for RBAC roles, Garuda Gold tiers, MFA status, and permission tags.',
     importCode: "import { Badge } from '@garudabase/ui';",
     exampleCode: `<template>
   <div class="flex flex-wrap gap-2">
     <Badge variant="default">ROLE_SUPER_ADMIN</Badge>
+    <Badge variant="gold">Garuda Gold</Badge>
     <Badge variant="success">Active</Badge>
     <Badge variant="warning">MFA Pending</Badge>
     <Badge variant="secondary">users:read</Badge>
@@ -74,7 +183,7 @@ const email = ref('admin@garudabase.dev');
   </div>
 </template>`,
     props: [
-      { name: 'variant', type: "'default' | 'secondary' | 'destructive' | 'success' | 'warning'", default: "'secondary'", description: 'Semantic color variant.' },
+      { name: 'variant', type: "'default' | 'gold' | 'secondary' | 'destructive' | 'success' | 'warning'", default: "'secondary'", description: 'Semantic color variant.' },
       { name: 'class', type: 'string', default: 'undefined', description: 'Additional Tailwind classes.' },
     ],
   },
@@ -97,6 +206,26 @@ const email = ref('admin@garudabase.dev');
     ],
   },
   {
+    id: 'toast',
+    name: 'Toast',
+    category: 'Feedback',
+    description: 'Dismissible notification card for async action feedback with Gold, Success, and Destructive variants.',
+    importCode: "import { Toast } from '@garudabase/ui';",
+    exampleCode: `<template>
+  <Toast
+    variant="gold"
+    title="RBAC Policy Updated"
+    description="ROLE_AUDITOR permissions synced to Redis cache."
+  />
+</template>`,
+    props: [
+      { name: 'open', type: 'boolean', default: 'true', description: 'Controls visibility (supports v-model:open).' },
+      { name: 'title', type: 'string', default: 'required', description: 'Toast heading.' },
+      { name: 'description', type: 'string', default: 'undefined', description: 'Optional body message.' },
+      { name: 'variant', type: "'default' | 'success' | 'gold' | 'destructive'", default: "'default'", description: 'Border accent style.' },
+    ],
+  },
+  {
     id: 'card',
     name: 'Card',
     category: 'Primitives',
@@ -110,6 +239,44 @@ const email = ref('admin@garudabase.dev');
 </template>`,
     props: [
       { name: 'class', type: 'string', default: 'undefined', description: 'Padding, width, or layout overrides.' },
+    ],
+  },
+  {
+    id: 'avatar',
+    name: 'Avatar',
+    category: 'Data Display',
+    description: 'Circular user avatar with image rendering, initials fallback, and live status indicator dot.',
+    importCode: "import { Avatar } from '@garudabase/ui';",
+    exampleCode: `<template>
+  <div class="flex items-center gap-4">
+    <Avatar fallback="SP" status="online" size="lg" />
+    <Avatar fallback="AD" status="warning" />
+    <Avatar fallback="US" status="offline" size="sm" />
+  </div>
+</template>`,
+    props: [
+      { name: 'src', type: 'string | null', default: 'null', description: 'Optional avatar image URL.' },
+      { name: 'fallback', type: 'string', default: "'GB'", description: '2-char initials fallback.' },
+      { name: 'size', type: "'sm' | 'md' | 'lg'", default: "'md'", description: 'Avatar dimensions.' },
+      { name: 'status', type: "'online' | 'warning' | 'offline'", default: 'undefined', description: 'Optional status indicator dot.' },
+    ],
+  },
+  {
+    id: 'table',
+    name: 'Table',
+    category: 'Data Display',
+    description: 'Typed responsive enterprise data table with named cell slots and empty state handling.',
+    importCode: "import { Table } from '@garudabase/ui';",
+    exampleCode: `<template>
+  <Table
+    :columns="[{ key: 'email', label: 'User' }, { key: 'role', label: 'Role' }]"
+    :rows="[{ email: 'admin@garudabase.dev', role: 'ROLE_SUPER_ADMIN' }]"
+  />
+</template>`,
+    props: [
+      { name: 'columns', type: 'Array<{ key: string; label: string }>', default: 'required', description: 'Column definitions.' },
+      { name: 'rows', type: 'Array<Record<string, unknown>>', default: 'required', description: 'Row objects.' },
+      { name: 'emptyText', type: 'string', default: "'No records found.'", description: 'Empty table message.' },
     ],
   },
   {
@@ -160,7 +327,7 @@ const open = ref(false);
     id: 'logo',
     name: 'Logo',
     category: 'Brand',
-    description: 'Official GarudaBase Dev Brackets Winged Core SVG mark with adaptive currentColor center diamond.',
+    description: 'Official GarudaBase Merah, Gold, Putih Dev Brackets Winged Core SVG mark.',
     importCode: "import { Logo } from '@garudabase/ui';",
     exampleCode: `<template>
   <div class="flex items-center gap-3">
