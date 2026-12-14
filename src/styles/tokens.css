@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --gb-bg: #f8fafc;
+  --gb-fg: #0f172a;
+  --gb-card: #ffffff;
+  --gb-card-fg: #0f172a;
+  --gb-primary: #0284c7;
+  --gb-primary-fg: #ffffff;
+  --gb-secondary: #f1f5f9;
+  --gb-secondary-fg: #1e293b;
+  --gb-muted: #f1f5f9;
+  --gb-muted-fg: #64748b;
+  --gb-destructive: #dc2626;
+  --gb-destructive-fg: #fef2f2;
+  --gb-success: #059669;
+  --gb-success-fg: #ecfdf5;
+  --gb-warning: #d97706;
+  --gb-warning-fg: #fffbeb;
+  --gb-border: #e2e8f0;
+  --gb-ring: #0284c7;
+  --gb-radius: 0.75rem;
+}
+
+.dark {
+  --gb-bg: #090d16;
+  --gb-fg: #f1f5f9;
+  --gb-card: #111827;
+  --gb-card-fg: #f1f5f9;
+  --gb-primary: #38bdf8;
+  --gb-primary-fg: #082f49;
+  --gb-secondary: #1e293b;
+  --gb-secondary-fg: #e2e8f0;
+  --gb-muted: #1e293b;
+  --gb-muted-fg: #94a3b8;
+  --gb-destructive: #ef4444;
+  --gb-destructive-fg: #fef2f2;
+  --gb-success: #10b981;
+  --gb-success-fg: #022c22;
+  --gb-warning: #f59e0b;
+  --gb-warning-fg: #451a03;
+  --gb-border: #1e293b;
+  --gb-ring: #38bdf8;
+}
+
+@theme {
+  --color-background: var(--gb-bg);
+  --color-foreground: var(--gb-fg);
+  --color-card: var(--gb-card);
+  --color-card-foreground: var(--gb-card-fg);
+  --color-primary: var(--gb-primary);
+  --color-primary-foreground: var(--gb-primary-fg);
+  --color-secondary: var(--gb-secondary);
+  --color-secondary-foreground: var(--gb-secondary-fg);
+  --color-muted: var(--gb-muted);
+  --color-muted-foreground: var(--gb-muted-fg);
+  --color-destructive: var(--gb-destructive);
+  --color-destructive-foreground: var(--gb-destructive-fg);
+  --color-success: var(--gb-success);
+  --color-success-foreground: var(--gb-success-fg);
+  --color-warning: var(--gb-warning);
+  --color-warning-foreground: var(--gb-warning-fg);
+  --color-border: var(--gb-border);
+  --color-ring: var(--gb-ring);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+}
