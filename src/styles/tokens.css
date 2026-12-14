@@ -72,6 +72,12 @@
 }
 
 @layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -79,4 +85,22 @@
     -webkit-font-smoothing: antialiased;
     transition: background-color 0.15s ease, color 0.15s ease;
   }
+}
+
+@keyframes gb-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gb-pop-in {
+  from { opacity: 0; transform: translateY(6px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.gb-animate-fade {
+  animation: gb-fade-in 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.gb-animate-pop {
+  animation: gb-pop-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
