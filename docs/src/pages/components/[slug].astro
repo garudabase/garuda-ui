@@ -1,0 +1,93 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import ComponentPlayground from '../../components/ComponentPlayground.vue';
+import { COMPONENT_DOCS, type ComponentDoc } from '../../data/components';
+
+export function getStaticPaths() {
+  return COMPONENT_DOCS.map((doc) => ({
+    params: { slug: doc.id },
+    props: { doc },
+  }));
+}
+
+interface Props {
+  doc: ComponentDoc;
+}
+
+const { doc } = Astro.props;
+---
+<DocsLayout
+  title={`${doc.name} — Garuda UI`}
+  description={doc.description}
+  activeNav="components"
+  canonicalPath={`/components/${doc.id}`}
+>
+  <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+    <div class="grid gap-8 md:grid-cols-[220px_1fr]">
+      <aside class="space-y-4">
+        <div class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Components</div>
+        <nav class="space-y-1" aria-label="Components sidebar">
+          {COMPONENT_DOCS.map((item) => (
+            <a
+              href={`/components/${item.id}`}
+              class:list={[
+                'flex w-full items-center justify-between rounded-md px-3 py-2 text-xs font-medium transition-colors',
+                item.id === doc.id
+                  ? 'bg-primary/15 text-primary'
+                  : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+              ]}
+            >
+              <span>{item.name}</span>
+              <span class="text-[10px] opacity-70">{item.category}</span>
+            </a>
+          ))}
+        </nav>
+      </aside>
+
+      <article class="min-w-0 space-y-6">
+        <header class="space-y-2 border-b border-border pb-5">
+          <div class="flex items-center gap-2.5">
+            <h1 class="text-2xl font-bold tracking-tight">{doc.name}</h1>
+            <span class="inline-flex items-center rounded-full border border-border bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">
+              {doc.category}
+            </span>
+          </div>
+          <p class="text-sm text-muted-foreground">{doc.description}</p>
+        </header>
+
+        <ComponentPlayground
+          client:load
+          id={doc.id}
+          importCode={doc.importCode}
+          exampleCode={doc.exampleCode}
+        />
+
+        <section class="space-y-3 pt-2">
+          <h2 class="text-base font-semibold">Props &amp; API</h2>
+          <div class="overflow-x-auto rounded-xl border border-border bg-card">
+            <table class="w-full text-left text-xs">
+              <thead class="border-b border-border bg-secondary/50 text-muted-foreground">
+                <tr>
+                  <th class="px-4 py-2.5 font-medium">Prop</th>
+                  <th class="px-4 py-2.5 font-medium">Type</th>
+                  <th class="px-4 py-2.5 font-medium">Default</th>
+                  <th class="px-4 py-2.5 font-medium">Description</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                {doc.props.map((prop) => (
+                  <tr>
+                    <td class="px-4 py-2.5 font-mono font-semibold text-primary">{prop.name}</td>
+                    <td class="px-4 py-2.5 font-mono text-muted-foreground">{prop.type}</td>
+                    <td class="px-4 py-2.5 font-mono">{prop.default}</td>
+                    <td class="px-4 py-2.5 text-muted-foreground">{prop.description}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+</DocsLayout>

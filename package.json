@@ -25,6 +25,9 @@
   ],
   "scripts": {
     "dev": "vite",
+    "docs:dev": "npm --prefix docs run dev",
+    "docs:check": "npm --prefix docs run check",
+    "docs:build": "npm --prefix docs run build",
     "check": "vue-tsc --noEmit",
     "test": "vitest run",
     "build": "vue-tsc -p tsconfig.build.json --emitDeclarationOnly --declaration --outDir dist && vite build"

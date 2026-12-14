@@ -1,0 +1,31 @@
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { defineConfig } from 'astro/config';
+import vue from '@astrojs/vue';
+import tailwindcss from '@tailwindcss/vite';
+
+const rootDir = fileURLToPath(new URL('.', import.meta.url));
+const uiSrc = resolve(rootDir, '../src');
+
+export default defineConfig({
+  site: 'https://ui.garudabase.dev',
+  output: 'static',
+  integrations: [vue()],
+  vite: {
+    plugins: [tailwindcss()],
+    resolve: {
+      dedupe: ['vue', 'reka-ui'],
+      alias: {
+        '@garudabase/ui': resolve(rootDir, '../dist/garuda-ui.js'),
+        '@': uiSrc,
+        vue: resolve(rootDir, 'node_modules/vue'),
+        'reka-ui': resolve(rootDir, 'node_modules/reka-ui'),
+      },
+    },
+    server: {
+      fs: {
+        allow: [resolve(rootDir, '..')],
+      },
+    },
+  },
+});

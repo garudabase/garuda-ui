@@ -1,0 +1,81 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import HeroConsolePreview from '../components/HeroConsolePreview.vue';
+---
+<DocsLayout
+  title="Garuda UI — Enterprise Design System & Vue 3 Primitives"
+  description="Accessible Vue 3 primitives, Tailwind v4 CSS/JSON design tokens, and security-first UI patterns for the GarudaBase ecosystem."
+  activeNav="overview"
+  canonicalPath="/"
+>
+  <main class="flex-1">
+    <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="space-y-6 lg:col-span-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+            Zero-Trust Design System · Tailwind v4 + Reka UI
+          </div>
+
+          <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl">
+            Build secure enterprise portals faster.
+          </h1>
+
+          <p class="max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Accessible Vue 3 primitives, framework-agnostic CSS/JSON design tokens, and battle-tested
+            security UI patterns crafted for the GarudaBase polyglot ecosystem.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="/components/button"
+              class="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            >
+              Browse Components →
+            </a>
+            <a
+              href="/tokens"
+              class="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+            >
+              Design Tokens
+            </a>
+          </div>
+
+          <div class="inline-flex items-center gap-3 rounded-lg border border-border bg-card px-3.5 py-2 font-mono text-xs text-muted-foreground">
+            <span>npm install @garudabase/ui</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <HeroConsolePreview client:load />
+        </div>
+      </div>
+
+      <div class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="rounded-xl border border-border bg-card p-5 space-y-2 shadow-sm">
+          <h2 class="text-sm font-semibold">Framework-Agnostic Tokens</h2>
+          <p class="text-xs leading-relaxed text-muted-foreground">
+            Exported as Tailwind v4 CSS variables and JSON tokens for Vue, React, Svelte, or Angular.
+          </p>
+        </div>
+        <div class="rounded-xl border border-border bg-card p-5 space-y-2 shadow-sm">
+          <h2 class="text-sm font-semibold">Reka UI Accessibility</h2>
+          <p class="text-xs leading-relaxed text-muted-foreground">
+            Keyboard navigation, focus trapping, and WAI-ARIA attributes powered by Reka UI primitives.
+          </p>
+        </div>
+        <div class="rounded-xl border border-border bg-card p-5 space-y-2 shadow-sm">
+          <h2 class="text-sm font-semibold">Light &amp; Dark First-Class</h2>
+          <p class="text-xs leading-relaxed text-muted-foreground">
+            Semantic surface, foreground, and ring tokens switch cleanly without layout shift.
+          </p>
+        </div>
+        <div class="rounded-xl border border-border bg-card p-5 space-y-2 shadow-sm">
+          <h2 class="text-sm font-semibold">Enterprise Auth Ready</h2>
+          <p class="text-xs leading-relaxed text-muted-foreground">
+            Crafted specifically for MFA challenges, RBAC permission pills, and RFC 9457 alerts.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+</DocsLayout>
