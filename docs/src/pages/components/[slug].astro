@@ -24,24 +24,46 @@ const { doc } = Astro.props;
 >
   <main class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
     <div class="grid gap-8 md:grid-cols-[220px_1fr]">
-      <aside class="space-y-4">
-        <div class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Components</div>
-        <nav class="space-y-1" aria-label="Components sidebar">
-          {COMPONENT_DOCS.map((item) => (
-            <a
-              href={`/components/${item.id}`}
-              class:list={[
-                'flex w-full items-center justify-between rounded-md px-3 py-2 text-xs font-medium transition-colors',
-                item.id === doc.id
-                  ? 'bg-primary/15 text-primary'
-                  : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
-              ]}
-            >
-              <span>{item.name}</span>
-              <span class="text-[10px] opacity-70">{item.category}</span>
-            </a>
-          ))}
-        </nav>
+      <aside class="space-y-6">
+        <div class="space-y-2">
+          <div class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Components</div>
+          <nav class="space-y-1" aria-label="Components sidebar">
+            {COMPONENT_DOCS.filter((i) => i.category !== 'Third-Party').map((item) => (
+              <a
+                href={`/components/${item.id}`}
+                class:list={[
+                  'flex w-full items-center justify-between rounded-md px-3 py-2 text-xs font-medium transition-colors',
+                  item.id === doc.id
+                    ? 'bg-primary/15 text-primary'
+                    : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+                ]}
+              >
+                <span>{item.name}</span>
+                <span class="text-[10px] opacity-70">{item.category}</span>
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div class="space-y-2 border-t border-border pt-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-accent">Third-Party</div>
+          <nav class="space-y-1" aria-label="Third-Party integrations sidebar">
+            {COMPONENT_DOCS.filter((i) => i.category === 'Third-Party').map((item) => (
+              <a
+                href={`/components/${item.id}`}
+                class:list={[
+                  'flex w-full items-center justify-between rounded-md px-3 py-2 text-xs font-medium transition-colors',
+                  item.id === doc.id
+                    ? 'bg-accent/15 text-accent'
+                    : 'text-muted-foreground hover:bg-secondary hover:text-foreground',
+                ]}
+              >
+                <span>{item.name}</span>
+                <span class="text-[10px] opacity-70">Plugin</span>
+              </a>
+            ))}
+          </nav>
+        </div>
       </aside>
 
       <article class="min-w-0 space-y-6">
