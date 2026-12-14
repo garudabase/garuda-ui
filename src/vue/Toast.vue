@@ -3,7 +3,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const toastVariants = cva(
-  'flex items-start justify-between gap-3 rounded-xl border p-4 text-sm shadow-lg',
+  'gb-animate-pop flex items-start justify-between gap-3 rounded-xl border p-4 text-sm shadow-lg transition-all duration-200',
   {
     variants: {
       variant: {
