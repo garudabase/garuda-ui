@@ -37,7 +37,7 @@
   "devDependencies": {
     "@lucide/vue": "^1.91.0",
     "@tailwindcss/vite": "^4.3.5",
-    "@vitejs/plugin-vue": "^5.2.4",
+    "@vitejs/plugin-vue": "^6.1.1",
     "@vue/test-utils": "^2.4.6",
     "happy-dom": "^21.0.4",
     "reka-ui": "^2.12.0",
