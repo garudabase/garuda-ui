@@ -14,8 +14,8 @@ const props = defineProps<{
     aria-label="GarudaBase logo"
     :class="cn('h-6 w-auto text-foreground', props.class)"
   >
-    <path d="M24 0L0 22L24 44V33L12 22L24 11V0Z" fill="#38BDF8" />
-    <path d="M42 0L66 22L42 44V33L54 22L42 11V0Z" fill="#0284C7" />
+    <path d="M24 0L0 22L24 44V33L12 22L24 11V0Z" fill="#EF4444" />
+    <path d="M42 0L66 22L42 44V33L54 22L42 11V0Z" fill="#F59E0B" />
     <path d="M33 11L44 22L33 33L22 22L33 11Z" fill="currentColor" />
   </svg>
 </template>
