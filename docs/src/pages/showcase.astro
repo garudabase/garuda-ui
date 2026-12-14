@@ -1,6 +1,7 @@
 ---
 import DocsLayout from '../layouts/DocsLayout.astro';
 import PortalShowcase from '../components/PortalShowcase.vue';
+import IconsAndChartsDemo from '../components/IconsAndChartsDemo.vue';
 ---
 <DocsLayout
   title="Enterprise Showcase — Garuda UI"
@@ -20,5 +21,6 @@ import PortalShowcase from '../components/PortalShowcase.vue';
     </header>
 
     <PortalShowcase client:load />
+    <IconsAndChartsDemo client:load />
   </main>
 </DocsLayout>

@@ -8,6 +8,7 @@ export { default as BottomNav, default as GbBottomNav, type BottomNavItem } from
 export { default as Breadcrumb, default as GbBreadcrumb, type BreadcrumbItem } from './vue/Breadcrumb.vue';
 export { default as Button, default as GbButton } from './vue/Button.vue';
 export { default as Card, default as GbCard } from './vue/Card.vue';
+export { default as Chart, default as GbChart, type ChartDataset } from './vue/Chart.vue';
 export { default as Dialog, default as GbDialog } from './vue/Dialog.vue';
 export { default as Drawer, default as GbDrawer } from './vue/Drawer.vue';
 export { default as EmptyState, default as GbEmptyState } from './vue/EmptyState.vue';

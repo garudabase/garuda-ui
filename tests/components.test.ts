@@ -8,6 +8,7 @@ import {
   Breadcrumb,
   Button,
   Card,
+  Chart,
   Drawer,
   EmptyState,
   Fab,
@@ -155,5 +156,13 @@ describe('@garudabase/ui primitives & tokens', () => {
 
     const fab = mount(Fab, { props: { ariaLabel: 'New ticket', label: 'New', variant: 'gold' } });
     expect(fab.text()).toContain('New');
+
+    const chart = mount(Chart, {
+      props: {
+        labels: ['Mon', 'Tue'],
+        datasets: [{ label: 'Tickets', data: [5, 8] }],
+      },
+    });
+    expect(chart.find('canvas').exists()).toBe(true);
   });
 });
