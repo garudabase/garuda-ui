@@ -4,10 +4,13 @@ import {
   Alert,
   Avatar,
   Badge,
+  BottomNav,
   Breadcrumb,
   Button,
   Card,
+  Drawer,
   EmptyState,
+  Fab,
   Input,
   Logo,
   OtpInput,
@@ -134,5 +137,23 @@ describe('@garudabase/ui primitives & tokens', () => {
 
     const empty = mount(EmptyState, { props: { title: 'No tickets yet' } });
     expect(empty.text()).toContain('No tickets yet');
+
+    const drawer = mount(Drawer, { props: { open: true, title: 'Mobile Menu', side: 'bottom' }, slots: { default: 'Nav' } });
+    expect(drawer.text()).toContain('Mobile Menu');
+
+    const bnav = mount(BottomNav, {
+      props: {
+        active: 'tickets',
+        items: [
+          { key: 'home', label: 'Home', href: '/app' },
+          { key: 'tickets', label: 'Tickets', badge: 3 },
+        ],
+      },
+    });
+    await bnav.find('button').trigger('click');
+    expect(bnav.emitted('select')?.[0]).toEqual(['tickets']);
+
+    const fab = mount(Fab, { props: { ariaLabel: 'New ticket', label: 'New', variant: 'gold' } });
+    expect(fab.text()).toContain('New');
   });
 });
