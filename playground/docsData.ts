@@ -21,9 +21,11 @@ export interface ComponentDoc {
     | 'table'
     | 'dialog'
     | 'skeleton'
-    | 'logo';
+    | 'logo'
+    | 'chart'
+    | 'lucide-icons';
   name: string;
-  category: 'Primitives' | 'Forms' | 'Feedback' | 'Data Display' | 'Overlay' | 'Brand';
+  category: 'Primitives' | 'Forms' | 'Feedback' | 'Data Display' | 'Overlay' | 'Brand' | 'Third-Party';
   description: string;
   importCode: string;
   exampleCode: string;
@@ -337,6 +339,50 @@ const open = ref(false);
 </template>`,
     props: [
       { name: 'class', type: 'string', default: "'h-6 w-auto text-foreground'", description: 'Size and text-color classes for the center core.' },
+    ],
+  },
+  {
+    id: 'chart',
+    name: 'Chart (Chart.js)',
+    category: 'Third-Party',
+    description: 'Interactive Bar, Line, and Doughnut charts powered by chart.js with GarudaBase Merah-Gold-Putih theme tokens.',
+    importCode: "import { Chart } from '@garudabase/ui';",
+    exampleCode: `<template>
+  <Chart
+    type="bar"
+    :labels="['Mon', 'Tue', 'Wed', 'Thu', 'Fri']"
+    :datasets="[
+      { label: 'Tickets Opened', data: [24, 31, 18, 42, 35], backgroundColor: '#DC2626' },
+      { label: 'Resolved SLA', data: [21, 29, 17, 39, 34], backgroundColor: '#D97706' },
+    ]"
+    :height="240"
+  />
+</template>`,
+    props: [
+      { name: 'type', type: "'bar' | 'line' | 'doughnut' | 'pie'", default: "'bar'", description: 'Chart.js visualization type.' },
+      { name: 'labels', type: 'string[]', default: 'required', description: 'X-axis or slice labels.' },
+      { name: 'datasets', type: 'ChartDataset[]', default: 'required', description: 'Series data and Merah/Gold/Emerald colors.' },
+      { name: 'height', type: 'number', default: '260', description: 'Container height in pixels.' },
+    ],
+  },
+  {
+    id: 'lucide-icons',
+    name: 'Lucide Icons',
+    category: 'Third-Party',
+    description: 'Crisp tree-shakeable enterprise iconography powered by @lucide/vue.',
+    importCode: "import { LayoutDashboard, Ticket, ShieldCheck, KeyRound } from '@lucide/vue';",
+    exampleCode: `<template>
+  <div class="flex items-center gap-4">
+    <LayoutDashboard class="h-5 w-5 text-primary" />
+    <Ticket class="h-5 w-5 text-accent" />
+    <ShieldCheck class="h-5 w-5 text-emerald-500" />
+    <KeyRound class="h-5 w-5" />
+  </div>
+</template>`,
+    props: [
+      { name: 'size', type: 'number | string', default: '24', description: 'Icon width and height in px.' },
+      { name: 'stroke-width', type: 'number', default: '2', description: 'SVG stroke thickness.' },
+      { name: 'class', type: 'string', default: 'undefined', description: 'Tailwind size and color utilities (e.g. h-5 w-5 text-primary).' },
     ],
   },
 ];

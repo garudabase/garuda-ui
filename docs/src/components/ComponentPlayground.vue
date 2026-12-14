@@ -1,12 +1,26 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { Check, Code2, Copy, Eye } from '@lucide/vue';
+import {
+  Activity,
+  Bell,
+  Check,
+  Code2,
+  Copy,
+  Eye,
+  KeyRound,
+  LayoutDashboard,
+  Lock,
+  ShieldCheck,
+  Ticket,
+  User,
+} from '@lucide/vue';
 import {
   Alert,
   Avatar,
   Badge,
   Button,
   Card,
+  Chart,
   Dialog,
   Input,
   Logo,
@@ -267,6 +281,55 @@ async function copyText(key: string, value: string) {
             <span class="text-xl font-bold tracking-tight">GarudaBase</span>
           </div>
           <Logo class="h-5 opacity-80" />
+        </div>
+      </template>
+
+      <template v-else-if="props.id === 'chart'">
+        <Chart
+          type="bar"
+          :labels="['Mon', 'Tue', 'Wed', 'Thu', 'Fri']"
+          :datasets="[
+            { label: 'Tickets Opened', data: [24, 31, 18, 42, 35], backgroundColor: '#DC2626' },
+            { label: 'Resolved SLA', data: [21, 29, 17, 39, 34], backgroundColor: '#D97706' },
+          ]"
+          :height="240"
+        />
+      </template>
+
+      <template v-else-if="props.id === 'lucide-icons'">
+        <div class="grid grid-cols-4 sm:grid-cols-8 gap-3">
+          <div class="flex flex-col items-center gap-1.5 rounded-lg border border-border bg-background/60 p-3">
+            <LayoutDashboard class="h-5 w-5 text-primary" />
+            <span class="text-[10px] text-muted-foreground">Dashboard</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 rounded-lg border border-border bg-background/60 p-3">
+            <Ticket class="h-5 w-5 text-accent" />
+            <span class="text-[10px] text-muted-foreground">Ticket</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 rounded-lg border border-border bg-background/60 p-3">
+            <User class="h-5 w-5" />
+            <span class="text-[10px] text-muted-foreground">User</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 rounded-lg border border-border bg-background/60 p-3">
+            <ShieldCheck class="h-5 w-5 text-emerald-500" />
+            <span class="text-[10px] text-muted-foreground">Shield</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 rounded-lg border border-border bg-background/60 p-3">
+            <KeyRound class="h-5 w-5" />
+            <span class="text-[10px] text-muted-foreground">Key</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 rounded-lg border border-border bg-background/60 p-3">
+            <Lock class="h-5 w-5" />
+            <span class="text-[10px] text-muted-foreground">Lock</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 rounded-lg border border-border bg-background/60 p-3">
+            <Bell class="h-5 w-5" />
+            <span class="text-[10px] text-muted-foreground">Bell</span>
+          </div>
+          <div class="flex flex-col items-center gap-1.5 rounded-lg border border-border bg-background/60 p-3">
+            <Activity class="h-5 w-5 text-primary" />
+            <span class="text-[10px] text-muted-foreground">Activity</span>
+          </div>
         </div>
       </template>
     </Card>
