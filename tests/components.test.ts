@@ -4,16 +4,20 @@ import {
   Alert,
   Avatar,
   Badge,
+  Breadcrumb,
   Button,
   Card,
+  EmptyState,
   Input,
   Logo,
   OtpInput,
+  Pagination,
   Select,
   Skeleton,
   Switch,
   Table,
   Tabs,
+  Textarea,
   Toast,
   cn,
   tokens,
@@ -116,5 +120,19 @@ describe('@garudabase/ui primitives & tokens', () => {
     const logo = mount(Logo);
     expect(logo.find('svg').attributes('aria-label')).toBe('GarudaBase logo');
     expect(logo.findAll('path')).toHaveLength(3);
+
+    const ta = mount(Textarea, { props: { modelValue: 'Ticket details' } });
+    await ta.setValue('Updated details');
+    expect(ta.emitted('update:modelValue')?.[0]).toEqual(['Updated details']);
+
+    const pg = mount(Pagination, { props: { page: 1, totalPages: 3 } });
+    await pg.findAll('button')[1]?.trigger('click');
+    expect(pg.emitted('update:page')?.[0]).toEqual([2]);
+
+    const bc = mount(Breadcrumb, { props: { items: [{ label: 'Home', href: '/' }, { label: 'Tickets' }] } });
+    expect(bc.text()).toContain('Tickets');
+
+    const empty = mount(EmptyState, { props: { title: 'No tickets yet' } });
+    expect(empty.text()).toContain('No tickets yet');
   });
 });
