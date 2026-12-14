@@ -10,6 +10,9 @@ const uiSrc = resolve(rootDir, '../src');
 export default defineConfig({
   site: 'https://ui.garudabase.dev',
   output: 'static',
+  devToolbar: {
+    enabled: false,
+  },
   integrations: [vue()],
   vite: {
     plugins: [tailwindcss()],
